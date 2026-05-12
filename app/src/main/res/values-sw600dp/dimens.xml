@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 7" tablets and larger -->
+    <dimen name="screen_padding">32dp</dimen>
+    <dimen name="screen_padding_v">28dp</dimen>
+    <dimen name="content_max_width">640dp</dimen>
+    <dimen name="card_corner">16dp</dimen>
+    <dimen name="btn_height">60dp</dimen>
+    <dimen name="btn_height_lg">68dp</dimen>
+    <dimen name="title_text_size">28sp</dimen>
+    <dimen name="subtitle_text_size">16sp</dimen>
+    <dimen name="body_text_size">16sp</dimen>
+</resources>

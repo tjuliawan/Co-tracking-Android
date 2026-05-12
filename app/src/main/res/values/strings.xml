@@ -1,0 +1,160 @@
+<resources>
+    <string name="app_name">Driver_Hub</string>
+
+    <!-- Splash -->
+    <string name="splash_version">Versi 1.0.0</string>
+    <string name="splash_loading">Memuat data…</string>
+
+    <!-- Login -->
+    <string name="login_brand">Driver_Hub</string>
+    <string name="login_tagline">Delivery &amp; Truck Tracking</string>
+    <string name="login_title">Selamat Datang Kembali</string>
+    <string name="login_subtitle">Masuk untuk mulai melacak pengiriman</string>
+    <string name="login_company">Perusahaan</string>
+    <string name="login_company_hint">Pilih perusahaan</string>
+    <string name="login_branch">Cabang</string>
+    <string name="login_branch_hint">Pilih cabang</string>
+    <string name="login_branch_locked">Pilih perusahaan terlebih dahulu</string>
+    <string name="login_loading_companies">Memuat daftar perusahaan…</string>
+    <string name="login_loading_branches">Memuat daftar cabang…</string>
+    <string name="login_no_company">Belum ada perusahaan terdaftar</string>
+    <string name="login_username">Username</string>
+    <string name="login_username_hint">Masukkan username</string>
+    <string name="login_password">Kata Sandi</string>
+    <string name="login_password_hint">Masukkan kata sandi</string>
+    <string name="login_remember_me">Ingat saya</string>
+    <string name="login_forgot_password">Lupa kata sandi?</string>
+    <string name="login_button">Masuk</string>
+    <string name="login_no_account">Belum punya akun?</string>
+    <string name="login_register_action">Daftar di sini</string>
+    <string name="login_footer">© 2026 Driver_Hub. All rights reserved.</string>
+
+    <!-- Register -->
+    <string name="register_title">Buat Akun Driver</string>
+    <string name="register_subtitle">Lengkapi data untuk mulai menggunakan Driver_Hub</string>
+    <string name="register_fullname">Nama Lengkap</string>
+    <string name="register_email">Email</string>
+    <string name="register_phone">Nomor HP</string>
+    <string name="register_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="register_agree">Saya menyetujui Syarat &amp; Ketentuan dan Kebijakan Privasi</string>
+    <string name="register_button">Daftar</string>
+    <string name="register_have_account">Sudah punya akun?</string>
+    <string name="register_login_action">Masuk</string>
+    <string name="register_success">Pendaftaran berhasil. Silakan login.</string>
+
+    <!-- Validation tambahan -->
+    <string name="err_fullname_required">Nama lengkap wajib diisi</string>
+    <string name="err_email_required">Email wajib diisi</string>
+    <string name="err_email_invalid">Format email tidak valid</string>
+    <string name="err_phone_required">Nomor HP wajib diisi</string>
+    <string name="err_phone_invalid">Nomor HP tidak valid</string>
+    <string name="err_password_mismatch">Konfirmasi kata sandi tidak sama</string>
+    <string name="err_agree_required">Anda harus menyetujui syarat &amp; ketentuan</string>
+
+    <!-- Validation -->
+    <string name="err_company_required">Perusahaan wajib dipilih</string>
+    <string name="err_branch_required">Cabang wajib dipilih</string>
+    <string name="err_username_required">Username wajib diisi</string>
+    <string name="err_password_required">Kata sandi wajib diisi</string>
+    <string name="err_password_min">Kata sandi minimal 4 karakter</string>
+    <string name="login_success">Login berhasil. Selamat datang, %1$s!</string>
+    <string name="login_failed">Username atau kata sandi salah</string>
+
+    <!-- Main / Dashboard -->
+    <string name="main_greeting">Halo, %1$s</string>
+    <string name="main_branch_info">%1$s • %2$s</string>
+    <string name="main_ready">Siap mengantar paket hari ini?</string>
+    <string name="main_status_label">Status Tugas</string>
+    <string name="main_status_idle">Standby</string>
+    <string name="main_status_active">Sedang Mengantar</string>
+    <string name="main_truck_label">Kendaraan</string>
+    <string name="main_truck_value">B 1234 XYZ</string>
+    <string name="main_today">Hari Ini</string>
+    <string name="main_stat_pending">Belum Diantar</string>
+    <string name="main_stat_done">Selesai</string>
+    <string name="main_stat_distance">Total Jarak</string>
+    <string name="main_distance_unit">%1$s km</string>
+    <string name="main_start_tracking">Mulai Tracking</string>
+    <string name="main_stop_tracking">Hentikan Tracking</string>
+    <string name="main_quick_action">Aksi Cepat</string>
+    <string name="main_action_deliveries">Daftar Pengiriman</string>
+    <string name="main_action_history">Riwayat</string>
+    <string name="main_action_profile">Profil</string>
+    <string name="main_action_map">Lihat Peta</string>
+    <string name="main_active_delivery">Pengiriman Aktif</string>
+    <string name="main_delivery_code">No. Pengiriman</string>
+    <string name="main_delivery_destination">Tujuan</string>
+    <string name="main_delivery_eta">Estimasi Tiba</string>
+    <string name="main_view_detail">Lihat Detail</string>
+    <string name="main_no_delivery">Belum ada pengiriman aktif</string>
+    <string name="main_logout">Keluar</string>
+    <string name="main_logout_confirm">Keluar dari akun?</string>
+    <string name="main_logout_message">Anda perlu login kembali untuk mengakses aplikasi.</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_back">Kembali</string>
+    <string name="tracking_started">Tracking dimulai. Lokasi truk akan dikirim secara berkala.</string>
+    <string name="tracking_stopped">Tracking dihentikan.</string>
+    <string name="feature_coming_soon">Fitur ini akan segera tersedia.</string>
+
+    <!-- Scan SPK -->
+    <string name="scan_open_title">Scan SPK — Mulai Trip</string>
+    <string name="scan_open_subtitle">Arahkan pemindai ke QR pada layar dispatcher, atau ketik kode 8 digit secara manual.</string>
+    <string name="scan_open_action">Mulai Trip</string>
+    <string name="scan_close_title">Scan SPK — Selesai Trip</string>
+    <string name="scan_close_subtitle">Pastikan Anda sudah berada di pool. Scan QR yang sama untuk menutup SPK.</string>
+    <string name="scan_close_action">Tutup Trip</string>
+    <string name="scan_manual_code_hint">Kode manual (8 digit)</string>
+    <string name="scan_manual_code_invalid">Kode tidak valid (6–12 digit)</string>
+    <string name="scan_need_location">Aplikasi butuh izin lokasi untuk validasi geofence.</string>
+    <string name="scan_failed_get_location">Gagal mendapatkan lokasi. Pastikan GPS aktif.</string>
+    <string name="scan_buffer_prefix">Menangkap input scanner… (%1$d karakter)</string>
+    <string name="scan_received_prefix">Diterima: %1$s</string>
+    <string name="scan_success_prefix">SPK %1$s diproses</string>
+    <string name="scan_or_manual">atau masukkan kode manual</string>
+
+    <!-- Delivery list -->
+    <string name="delivery_list_title">Daftar SPK</string>
+    <string name="delivery_list_empty">Belum ada SPK ditugaskan.</string>
+    <string name="wo_route_format">%1$s → %2$s</string>
+    <string name="wo_expires_format">Berakhir: %1$s</string>
+    <string name="delivery_list_scan">Scan SPK Baru</string>
+
+    <!-- Delivery detail -->
+    <string name="detail_title">Detail SPK</string>
+    <string name="detail_pickup">Titik Muat (Pabrik)</string>
+    <string name="detail_drop">Titik Bongkar (Depo)</string>
+    <string name="detail_checkpoints">Checkpoint</string>
+    <string name="checkpoint_arrived_pickup">1. Sampai di Pabrik</string>
+    <string name="checkpoint_loaded">2. Selesai Muat (+ Surat Jalan)</string>
+    <string name="checkpoint_arrived_drop">3. Sampai di Depo</string>
+    <string name="checkpoint_unloaded">4. Selesai Bongkar (+ Tanda Terima)</string>
+    <string name="checkpoint_scan_close">5. Scan Tutup di Pool</string>
+    <string name="checkpoint_done_suffix">✓ %1$s</string>
+
+    <!-- Proof upload -->
+    <string name="proof_loaded_title">Bukti Pemuatan</string>
+    <string name="proof_unloaded_title">Bukti Pembongkaran</string>
+    <string name="proof_doc_surat_jalan">No. Surat Jalan</string>
+    <string name="proof_doc_tanda_terima">No. Surat Tanda Terima</string>
+    <string name="proof_take_photo">Ambil Foto</string>
+    <string name="proof_qty_full">Qty (penuh)</string>
+    <string name="proof_qty_empty">Qty (kosong, opsional)</string>
+    <string name="proof_notes">Catatan (opsional)</string>
+    <string name="proof_submit">Kirim Bukti</string>
+    <string name="proof_doc_required">Nomor dokumen wajib diisi</string>
+    <string name="proof_qty_required">Qty wajib diisi (angka)</string>
+    <string name="proof_photo_required">Foto bukti belum diambil</string>
+    <string name="proof_need_camera">Izin kamera diperlukan untuk ambil foto.</string>
+
+    <!-- Tracking service -->
+    <string name="tracking_channel_name">Tracking GPS</string>
+    <string name="tracking_notif_title">Driver_Hub aktif melacak posisi</string>
+    <string name="tracking_notif_text">Lokasi truk dikirim ke server secara berkala.</string>
+
+    <!-- Generic / errors -->
+    <string name="scan_close_need_id">Scan tutup butuh ID SPK aktif.</string>
+    <string name="error_endpoint_not_ready">Fitur ini menunggu endpoint backend siap.</string>
+    <string name="detail_truck_unassigned">Belum ada truk ditugaskan</string>
+    <string name="detail_items">Muatan</string>
+    <string name="detail_truck">Truk</string>
+</resources>

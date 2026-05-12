@@ -1,0 +1,36 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Coatracking" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/login_primary</item>
+        <item name="colorPrimaryDark">@color/login_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/login_accent</item>
+        <item name="android:windowBackground">@color/login_background</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.Coatracking" parent="Base.Theme.Coatracking" />
+
+    <!-- Outlined dropdown for company / branch picker -->
+    <style name="Widget.Coatracking.ExposedDropdownMenu"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxStrokeColor">@color/login_primary</item>
+        <item name="hintTextColor">@color/login_primary</item>
+        <item name="boxBackgroundColor">@color/login_surface</item>
+    </style>
+
+    <style name="Widget.Coatracking.TextField"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+        <item name="boxStrokeColor">@color/login_primary</item>
+        <item name="hintTextColor">@color/login_primary</item>
+        <item name="boxBackgroundColor">@color/login_surface</item>
+    </style>
+</resources>
