@@ -1,29 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
     android:layout_margin="6dp"
     android:layout_weight="1"
+    android:clickable="true"
+    android:focusable="true"
     app:cardBackgroundColor="@color/login_surface"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="22dp"
     app:cardElevation="3dp"
-    app:rippleColor="@color/login_primary">
+    app:rippleColor="@color/login_primary"
+    app:strokeColor="@color/login_field_stroke"
+    app:strokeWidth="1dp">
 
+    <!-- TIDAK boleh clickable/focusable di sini — kalau iya, View ini akan
+         "memakan" sentuhan sebelum sampai ke OnClickListener yang dipasang
+         di MaterialCardView (root) lewat kode Kotlin (lihat MainActivity.fillAction()),
+         sehingga kartu terlihat merespons (ripple tampil) tapi klik-nya tidak
+         pernah terpicu. Ripple & klik harus di satu View yang sama: CardView ini. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackground"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="14dp">
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="14dp">
 
         <FrameLayout
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_icon_chip">
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_circle_soft"
+            android:backgroundTint="#E0EAFF">
 
             <ImageView
                 android:id="@+id/imgActionIcon"
@@ -32,19 +41,20 @@
                 android:layout_gravity="center"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_package"
-                app:tint="@color/login_primary" />
+                app:tint="@color/login_primary"
+                tools:ignore="ContentDescription" />
         </FrameLayout>
 
         <TextView
             android:id="@+id/txtActionLabel"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
             android:maxLines="2"
             android:text="Aksi"
             android:textColor="@color/login_text_primary"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -9,7 +9,7 @@
     <string name="login_brand">Driver_Hub</string>
     <string name="login_tagline">Delivery &amp; Truck Tracking</string>
     <string name="login_title">Selamat Datang Kembali</string>
-    <string name="login_subtitle">Masuk untuk mulai melacak pengiriman</string>
+    <string name="login_subtitle">Masukkan username &amp; kata sandi dari dispatcher untuk mulai bertugas.</string>
     <string name="login_company">Perusahaan</string>
     <string name="login_company_hint">Pilih perusahaan</string>
     <string name="login_branch">Cabang</string>
@@ -68,20 +68,24 @@
     <string name="main_status_idle">Standby</string>
     <string name="main_status_active">Sedang Mengantar</string>
     <string name="main_truck_label">Kendaraan</string>
-    <string name="main_truck_value">B 1234 XYZ</string>
-    <string name="main_today">Hari Ini</string>
-    <string name="main_stat_pending">Belum Diantar</string>
+    <string name="main_truck_value">Belum di-assign</string>
+    <string name="main_today">Statistik SPK</string>
+    <string name="main_stat_pending">Tersedia</string>
+    <string name="main_stat_active">Aktif</string>
     <string name="main_stat_done">Selesai</string>
     <string name="main_stat_distance">Total Jarak</string>
     <string name="main_distance_unit">%1$s km</string>
-    <string name="main_start_tracking">Mulai Tracking</string>
-    <string name="main_stop_tracking">Hentikan Tracking</string>
+    <string name="main_scan_open">Scan SPK</string>
+    <string name="main_scan_open_hint">Pindai QR di pool atau ketik kode manual untuk mulai trip.</string>
+    <string name="main_open_active">Buka SPK Aktif</string>
     <string name="main_quick_action">Aksi Cepat</string>
-    <string name="main_action_deliveries">Daftar Pengiriman</string>
+    <string name="main_action_scan">Scan SPK</string>
+    <string name="main_action_checkin">Register</string>
+    <string name="main_action_deliveries">Daftar SPK</string>
     <string name="main_action_history">Riwayat</string>
     <string name="main_action_profile">Profil</string>
     <string name="main_action_map">Lihat Peta</string>
-    <string name="main_active_delivery">Pengiriman Aktif</string>
+    <string name="main_active_delivery">SPK Aktif</string>
     <string name="main_delivery_code">No. Pengiriman</string>
     <string name="main_delivery_destination">Tujuan</string>
     <string name="main_delivery_eta">Estimasi Tiba</string>
@@ -98,8 +102,15 @@
 
     <!-- Scan SPK -->
     <string name="scan_open_title">Scan SPK — Mulai Trip</string>
-    <string name="scan_open_subtitle">Arahkan pemindai ke QR pada layar dispatcher, atau ketik kode 8 digit secara manual.</string>
+    <string name="scan_open_subtitle">Tekan tombol di bawah untuk membuka kamera, lalu arahkan ke QR pada layar dispatcher. Atau ketik kode manual.</string>
     <string name="scan_open_action">Mulai Trip</string>
+    <string name="scan_open_camera_action">Scan dengan Kamera</string>
+    <string name="scan_last_result_label">Hasil Scan Terakhir</string>
+    <string name="scan_qr_empty">QR terdeteksi tapi kosong. Coba scan ulang.</string>
+    <string name="scan_camera_failed">Gagal membuka scanner kamera: %1$s</string>
+    <string name="scan_module_preparing">Menyiapkan modul scanner, mohon tunggu…</string>
+    <string name="scan_module_not_ready">Modul scanner kamera belum siap (perlu koneksi internet saat pertama dipakai). Coba lagi sebentar lagi, atau gunakan kode manual di bawah.</string>
+    <string name="scan_need_camera">Izin kamera diperlukan untuk memindai QR.</string>
     <string name="scan_close_title">Scan SPK — Selesai Trip</string>
     <string name="scan_close_subtitle">Pastikan Anda sudah berada di pool. Scan QR yang sama untuk menutup SPK.</string>
     <string name="scan_close_action">Tutup Trip</string>
@@ -157,4 +168,22 @@
     <string name="detail_truck_unassigned">Belum ada truk ditugaskan</string>
     <string name="detail_items">Muatan</string>
     <string name="detail_truck">Truk</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profil Driver</string>
+    <string name="profile_username">Username</string>
+    <string name="profile_email">Email</string>
+    <string name="profile_phone">Nomor HP</string>
+    <string name="profile_role">Peran</string>
+    <string name="profile_status">Status Akun</string>
+    <string name="profile_company">Perusahaan</string>
+    <string name="profile_sim">Nomor SIM</string>
+    <string name="profile_sim_expired">Masa Berlaku SIM</string>
+    <string name="profile_rekening">Nomor Rekening</string>
+    <string name="profile_loading">Memuat profil…</string>
+
+    <!-- Empty states -->
+    <string name="main_no_active">Belum ada SPK aktif. Tekan tombol \"Scan SPK\" untuk mulai trip.</string>
+    <string name="history_title">Riwayat SPK</string>
+    <string name="history_empty">Belum ada riwayat SPK selesai.</string>
 </resources>

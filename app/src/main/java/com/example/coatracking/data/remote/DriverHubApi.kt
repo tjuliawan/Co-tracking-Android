@@ -1,14 +1,29 @@
 package com.example.coatracking.data.remote
 
+import com.squareup.moshi.Json
 import com.example.coatracking.data.remote.dto.ApiEnvelope
 import com.example.coatracking.data.remote.dto.BranchDto
+import com.example.coatracking.data.remote.dto.CheckinRequest
+import com.example.coatracking.data.remote.dto.CheckinResponse
 import com.example.coatracking.data.remote.dto.CompanyDto
+import com.example.coatracking.data.remote.dto.DriverInOutStatusDto
 import com.example.coatracking.data.remote.dto.LoginData
 import com.example.coatracking.data.remote.dto.LoginRequest
 import com.example.coatracking.data.remote.dto.RegisterData
 import com.example.coatracking.data.remote.dto.RegisterRequest
 import com.example.coatracking.data.remote.dto.ScanCloseRequest
 import com.example.coatracking.data.remote.dto.ScanOpenRequest
+import com.example.coatracking.data.remote.dto.SpkDto
+import com.example.coatracking.data.remote.dto.SpkEventRequest
+import com.example.coatracking.data.remote.dto.SpkEventResponse
+import com.example.coatracking.data.remote.dto.SkipCheckinResponse
+import com.example.coatracking.data.remote.dto.SpkProofData
+import com.example.coatracking.data.remote.dto.SpkBbmDto
+import com.example.coatracking.data.remote.dto.SpkBbmRequest
+import com.example.coatracking.data.remote.dto.SpkCloseRequestDto
+import com.example.coatracking.data.remote.dto.SpkCreateCloseRequestBody
+import com.example.coatracking.data.remote.dto.SpkScanCloseRequest
+import com.example.coatracking.data.remote.dto.SpkScanOpenRequest
 import com.example.coatracking.data.remote.dto.TrackingBatchRequest
 import com.example.coatracking.data.remote.dto.UserDto
 import com.example.coatracking.data.remote.dto.WorkOrderDto
@@ -40,13 +55,27 @@ interface DriverHubApi {
     @GET("companies")
     suspend fun companies(): ApiEnvelope<List<CompanyDto>>
 
-    @GET("companies/{id}/branches")
-    suspend fun branches(@Path("id") companyId: Long): ApiEnvelope<List<BranchDto>>
+    /**
+     * Branch lookup. Param `company_code` adalah `ms_company.company_code`
+     * (mis. "PT. HGS"). Pakai query string karena value mengandung titik
+     * + spasi yang menyulitkan path segment.
+     */
+    @GET("branches")
+    suspend fun branches(@Query("company_code") companyCode: String): ApiEnvelope<List<BranchDto>>
+
+    /** In-app update check. `data` null kalau belum ada rilis terdaftar di server. */
+    @GET("app-version")
+    suspend fun appVersion(): ApiEnvelope<com.example.coatracking.data.remote.dto.AppVersionDto>
 
     // ---------- Auth ----------
 
     @POST("auth/login")
     suspend fun login(@Body body: LoginRequest): ApiEnvelope<LoginData>
+
+    data class UpdatePasswordRequest(@Json(name = "new_password") val newPassword: String)
+
+    @POST("auth/update-password")
+    suspend fun updatePassword(@Body body: UpdatePasswordRequest): ApiEnvelope<Any?>
 
     @POST("auth/register")
     suspend fun register(@Body body: RegisterRequest): ApiEnvelope<RegisterData>
@@ -55,7 +84,7 @@ interface DriverHubApi {
     suspend fun me(): ApiEnvelope<UserDto>
 
     @POST("auth/logout")
-    suspend fun logout(): ApiEnvelope<Unit?>
+    suspend fun logout(): ApiEnvelope<Any?>
 
     // ---------- Work Orders ----------
 
@@ -117,5 +146,108 @@ interface DriverHubApi {
     suspend fun postTrackingBatch(
         @Path("id") workOrderId: Long,
         @Body body: TrackingBatchRequest
-    ): ApiEnvelope<Unit?>
+    ): ApiEnvelope<Any?>
+
+    // ---------- SPK modern (drv_tr_spk) ----------
+
+    /** Status gerbang Home: perlu check-in? sedang bawa SPK aktif? */
+    @GET("inout/status")
+    suspend fun inoutStatus(): ApiEnvelope<DriverInOutStatusDto>
+
+    /** Check-in driver di pool (scan QR Pool) sebelum boleh ambil SPK baru. */
+    @POST("inout/checkin")
+    suspend fun inoutCheckin(@Body body: CheckinRequest): CheckinResponse
+
+    /** Driver pilih "Nanti Saja" di modal checkin. */
+    @POST("inout/skip")
+    suspend fun inoutSkip(): SkipCheckinResponse
+
+    /** Daftar SPK milik driver yang login. */
+    @GET("spk")
+    suspend fun spkList(
+        @Query("status") status: String? = null
+    ): ApiEnvelope<List<SpkDto>>
+
+    /** Detail SPK by code (mis. "SPK-20260513-665D7F"). */
+    @GET("spk/{code}")
+    suspend fun spkShow(@Path("code") code: String): ApiEnvelope<SpkDto>
+
+    /**
+     * Konfirmasi titik (event) dengan validasi radius 30 m di server.
+     * Event: `arrived_pabrik | loaded | arrived_depo | unloaded`.
+     * Field bukti (`surat_jalan_no` saat loaded, `tanda_terima_no` saat
+     * unloaded, `qty_full`, `qty_empty`) opsional di sini — file foto/ttd
+     * dikirim terpisah via [spkUploadProof].
+     */
+    @POST("spk/{code}/event")
+    suspend fun spkEvent(
+        @Path("code") code: String,
+        @Body body: SpkEventRequest
+    ): SpkEventResponse
+
+    /**
+     * Scan-open: driver klaim SPK di pool.
+     * Body cukup `qr_token` ATAU `manual_code`. Server validasi geofence pool
+     * 200 m, expiry, suggested/allow_reassign.
+     */
+    @POST("spk/scan-open")
+    suspend fun spkScanOpen(@Body body: SpkScanOpenRequest): SpkEventResponse
+
+    /**
+     * Scan-close: driver tutup SPK di pool setelah event `unloaded`.
+     * `qr_token` di body harus cocok dengan SPK milik driver.
+     */
+    @POST("spk/{code}/scan-close")
+    suspend fun spkScanClose(
+        @Path("code") code: String,
+        @Body body: SpkScanCloseRequest
+    ): SpkEventResponse
+
+    /**
+     * Upload bukti (foto / TTD) untuk satu event SPK. Multipart.
+     * `type` = "photo" atau "signature".
+     */
+    @Multipart
+    @POST("spk/{code}/event/{eventId}/proof")
+    suspend fun spkUploadProof(
+        @Path("code") code: String,
+        @Path("eventId") eventId: Long,
+        @Part file: MultipartBody.Part,
+        @Part("type") type: RequestBody
+    ): ApiEnvelope<SpkProofData>
+
+    /**
+     * Submit pengisian BBM di SPBU. Setelah ini, driver baru bisa
+     * konfirmasi event `left_spbu` (server cek SpkBbm pending/approved).
+     */
+    @POST("spk/{code}/bbm")
+    suspend fun spkStoreBbm(
+        @Path("code") code: String,
+        @Body body: SpkBbmRequest
+    ): ApiEnvelope<SpkBbmDto>
+
+    /**
+     * Submit batch GPS tracking untuk SPK ini.
+     */
+    @POST("spk/{code}/locations")
+    suspend fun spkStoreTrackingBatch(
+        @Path("code") code: String,
+        @Body body: TrackingBatchRequest
+    ): ApiEnvelope<Any?>
+
+    /**
+     * Ajukan permintaan force-close SPK (CO tracking belum selesai).
+     * Idempotent: jika sudah ada pending request, kembalikan yang ada.
+     */
+    @POST("spk/{code}/close-request")
+    suspend fun spkCreateCloseRequest(
+        @Path("code") code: String,
+        @Body body: SpkCreateCloseRequestBody
+    ): ApiEnvelope<SpkCloseRequestDto>
+
+    /** Polling status permintaan close terakhir untuk SPK ini. */
+    @GET("spk/{code}/close-request/status")
+    suspend fun spkCloseRequestStatus(
+        @Path("code") code: String
+    ): ApiEnvelope<SpkCloseRequestDto>
 }

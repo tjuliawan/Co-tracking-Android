@@ -6,21 +6,58 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.example.coatracking.data.Resource
+import com.example.coatracking.data.remote.dto.DriverInOutStatusDto
+import com.example.coatracking.data.remote.dto.SpkDto
+import com.example.coatracking.data.repository.AuthRepository
+import com.example.coatracking.data.repository.DriverInOutRepository
+import com.example.coatracking.data.repository.SpkRepository
+import com.example.coatracking.ui.delivery.DeliveryDetailActivity
+import com.example.coatracking.ui.delivery.DeliveryListActivity
+import com.example.coatracking.ui.profile.ProfileActivity
+import com.example.coatracking.ui.scan.ScanSpkActivity
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
+import kotlinx.coroutines.launch
 
+/**
+ * Dashboard driver. Flow utama:
+ *   1) Driver login -> sampai sini.
+ *   2) Lihat statistik SPK (tersedia / aktif / selesai).
+ *   3) Pengingat check-in: kalau tidak ada SPK aktif & belum check-in, modal
+ *      muncul menawarkan "Check-in Sekarang" atau "Nanti Saja" (lihat
+ *      applyGate()) — TIDAK mengunci tombol "Scan SPK" sama sekali.
+ *   4) Tekan "Scan SPK" (atau quick action) -> ScanSpkActivity.
+ *   5) Setelah scan-open, otomatis dibawa ke DeliveryDetailActivity.
+ *   6) SPK aktif (status accepted/in_progress) selalu muncul sebagai card di
+ *      bawah dashboard untuk akses cepat.
+ */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var session: SessionManager
-    private var trackingActive = false
+    private lateinit var spkRepo: SpkRepository
+    private lateinit var auth: AuthRepository
+    private lateinit var inoutRepo: DriverInOutRepository
 
-    private lateinit var txtStatusValue: TextView
-    private lateinit var statusDot: View
-    private lateinit var btnTracking: MaterialButton
+    private lateinit var swipe: SwipeRefreshLayout
+    private lateinit var cardActive: MaterialCardView
+    private lateinit var cardNoActive: MaterialCardView
+    private lateinit var txtCode: TextView
+    private lateinit var txtStatus: TextView
+    private lateinit var txtDestination: TextView
+    private lateinit var btnDetail: MaterialButton
+
+    private var checkinDialog: AlertDialog? = null
+
+    private var activeSpk: SpkDto? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,12 +76,33 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        spkRepo = SpkRepository(session)
+        auth = AuthRepository(session)
+        inoutRepo = DriverInOutRepository(session)
+
         bindHeader()
-        bindStatusCard()
-        bindStats()
+        bindScanCta()
+        bindStats(pending = 0, active = 0, done = 0)
         bindQuickActions()
-        bindActiveDelivery()
+        bindActiveCard()
+
+        swipe = findViewById(R.id.swipeMain)
+        swipe.setOnRefreshListener { refreshAll(showSpinner = false) }
     }
+
+    override fun onResume() {
+        super.onResume()
+        if (session.isLoggedIn()) {
+            refreshAll(showSpinner = true)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        dismissCheckinDialog()
+    }
+
+    // --------------- bindings ---------------
 
     private fun bindHeader() {
         findViewById<TextView>(R.id.txtGreeting).text =
@@ -54,40 +112,15 @@ class MainActivity : AppCompatActivity() {
         findViewById<ImageView>(R.id.btnLogoutTop).setOnClickListener { confirmLogout() }
     }
 
-    private fun bindStatusCard() {
-        txtStatusValue = findViewById(R.id.txtStatusValue)
-        statusDot = findViewById(R.id.statusDot)
-        btnTracking = findViewById(R.id.btnTracking)
-
-        btnTracking.setOnClickListener { toggleTracking() }
-        findViewById<View>(R.id.btnEditTruck).setOnClickListener {
-            Snackbar.make(btnTracking, getString(R.string.feature_coming_soon), Snackbar.LENGTH_SHORT).show()
-        }
-        updateTrackingUi()
+    private fun bindScanCta() {
+        findViewById<View>(R.id.cardScan).setOnClickListener { openScan() }
+        findViewById<MaterialButton>(R.id.btnScanOpen).setOnClickListener { openScan() }
     }
 
-    private fun toggleTracking() {
-        trackingActive = !trackingActive
-        updateTrackingUi()
-        val msg = if (trackingActive) R.string.tracking_started else R.string.tracking_stopped
-        Snackbar.make(btnTracking, getString(msg), Snackbar.LENGTH_SHORT).show()
-        // TODO: kirim lokasi ke API saat trackingActive == true (FusedLocationProvider + WorkManager)
-    }
-
-    private fun updateTrackingUi() {
-        if (trackingActive) {
-            txtStatusValue.setText(R.string.main_status_active)
-            btnTracking.setText(R.string.main_stop_tracking)
-        } else {
-            txtStatusValue.setText(R.string.main_status_idle)
-            btnTracking.setText(R.string.main_start_tracking)
-        }
-    }
-
-    private fun bindStats() {
-        fillStat(R.id.statPending, R.drawable.ic_package, "3", getString(R.string.main_stat_pending))
-        fillStat(R.id.statDone, R.drawable.ic_shield_check, "7", getString(R.string.main_stat_done))
-        fillStat(R.id.statDistance, R.drawable.ic_truck, "82", getString(R.string.main_stat_distance))
+    private fun bindStats(pending: Int, active: Int, done: Int) {
+        fillStat(R.id.statPending, R.drawable.ic_package, pending.toString(), getString(R.string.main_stat_pending))
+        fillStat(R.id.statActive, R.drawable.ic_truck, active.toString(), getString(R.string.main_stat_active))
+        fillStat(R.id.statDone, R.drawable.ic_shield_check, done.toString(), getString(R.string.main_stat_done))
     }
 
     private fun fillStat(containerId: Int, iconRes: Int, value: String, label: String) {
@@ -98,17 +131,19 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindQuickActions() {
+        fillAction(R.id.actionScan, R.drawable.ic_location, R.string.main_action_scan) { openScan() }
+        fillAction(R.id.actionCheckin, R.drawable.ic_shield_check, R.string.main_action_checkin) { openCheckin() }
         fillAction(R.id.actionDeliveries, R.drawable.ic_package, R.string.main_action_deliveries) {
-            startActivity(Intent(this, com.example.coatracking.ui.delivery.DeliveryListActivity::class.java))
-        }
-        fillAction(R.id.actionMap, R.drawable.ic_location, R.string.main_action_map) {
-            comingSoon()
+            startActivity(Intent(this, DeliveryListActivity::class.java))
         }
         fillAction(R.id.actionHistory, R.drawable.ic_history, R.string.main_action_history) {
-            comingSoon()
+            startActivity(
+                Intent(this, DeliveryListActivity::class.java)
+                    .putExtra(DeliveryListActivity.EXTRA_FILTER, DeliveryListActivity.FILTER_HISTORY)
+            )
         }
         fillAction(R.id.actionProfile, R.drawable.ic_person, R.string.main_action_profile) {
-            comingSoon()
+            startActivity(Intent(this, ProfileActivity::class.java))
         }
     }
 
@@ -119,16 +154,135 @@ class MainActivity : AppCompatActivity() {
         container.setOnClickListener { onClick() }
     }
 
-    private fun bindActiveDelivery() {
-        findViewById<MaterialButton>(R.id.btnDeliveryDetail).setOnClickListener { comingSoon() }
+    private fun bindActiveCard() {
+        cardActive = findViewById(R.id.cardActiveDelivery)
+        cardNoActive = findViewById(R.id.cardNoActive)
+        txtCode = findViewById(R.id.txtDeliveryCode)
+        txtStatus = findViewById(R.id.txtActiveStatus)
+        txtDestination = findViewById(R.id.txtDeliveryDestination)
+        btnDetail = findViewById(R.id.btnDeliveryDetail)
+        btnDetail.setOnClickListener {
+            activeSpk?.let { s -> openDetail(s.drvSpkCode) }
+        }
+        cardActive.setOnClickListener {
+            activeSpk?.let { s -> openDetail(s.drvSpkCode) }
+        }
     }
 
-    private fun comingSoon() {
-        Snackbar.make(
-            findViewById(R.id.main),
-            getString(R.string.feature_coming_soon),
-            Snackbar.LENGTH_SHORT
-        ).show()
+    // --------------- data loading ---------------
+
+    private fun refreshAll(showSpinner: Boolean) {
+        if (showSpinner) swipe.isRefreshing = true
+        lifecycleScope.launch {
+            val all = when (val r = spkRepo.list()) {
+                is Resource.Success -> r.data
+                is Resource.Error   -> emptyList()
+            }
+            // Status backend (lihat Spk::STATUS_* + docs/API.md):
+            //   issued → accepted → in_progress → closed (alur normal)
+            //   expired / cancelled (terminal di luar happy path)
+            //
+            // Catatan: endpoint /spk default men-filter 'issued' (driver belum
+            // klaim) sehingga 'pending' di sini = 0 sampai backend menyediakan
+            // count terpisah. Untuk sementara, pending dihitung dari sisi
+            // server-only SPK yang sudah masuk ke driver (= 0 default).
+            val pending = 0
+            val active = all.filter { it.drvStatus in ACTIVE_STATUSES }
+            val done = all.count { it.drvStatus in DONE_STATUSES }
+
+            bindStats(pending = pending, active = active.size, done = done)
+            // Prioritaskan SPK in_progress (sedang trip) di atas accepted
+            // (baru scan_open tapi belum ada event lapangan).
+            val featured = active.firstOrNull { it.drvStatus == "in_progress" }
+                ?: active.firstOrNull()
+            renderActive(featured)
+
+            val gate = when (val g = inoutRepo.status()) {
+                is Resource.Success -> g.data
+                is Resource.Error   -> null
+            }
+            applyGate(gate)
+
+            swipe.isRefreshing = false
+        }
+    }
+
+    /**
+     * Modal checkin — murni pengingat, TIDAK mengunci tombol "Scan SPK"
+     * apa pun kondisinya (keputusan bisnis: supaya tidak ada perselisihan
+     * operasional). Muncul kalau driver belum check-in dan tidak sedang
+     * bawa SPK aktif (server sudah menggabungkan kedua kondisi itu jadi
+     * satu flag `needsCheckin`). Kalau gagal ambil status (mis. offline),
+     * modal tidak dipaksa tampil.
+     */
+    private fun applyGate(gate: DriverInOutStatusDto?) {
+        if (gate?.needsCheckin == true) {
+            showCheckinReminderDialog()
+        } else {
+            dismissCheckinDialog()
+        }
+    }
+
+    private fun showCheckinReminderDialog() {
+        if (checkinDialog?.isShowing == true) return
+        checkinDialog = MaterialAlertDialogBuilder(this)
+            .setTitle("Belum Register")
+            .setMessage("Anda belum register hari ini. Silakan register (scan QR Pool), atau lanjutkan nanti.")
+            .setCancelable(false)
+            .setPositiveButton("Register Sekarang") { _, _ -> openCheckin() }
+            .setNegativeButton("Nanti Saja") { _, _ -> skipCheckin() }
+            .show()
+    }
+
+    private fun skipCheckin() {
+        lifecycleScope.launch {
+            inoutRepo.skip()
+            dismissCheckinDialog()
+        }
+    }
+
+    private fun dismissCheckinDialog() {
+        checkinDialog?.dismiss()
+        checkinDialog = null
+    }
+
+    private fun renderActive(s: SpkDto?) {
+        activeSpk = s
+        if (s == null) {
+            cardActive.isVisible = false
+            cardNoActive.isVisible = true
+            return
+        }
+        cardActive.isVisible = true
+        cardNoActive.isVisible = false
+        txtCode.text = s.drvSpkCode
+        txtStatus.text = s.drvStatus.uppercase()
+        val pickup = s.from?.drvDestDesc ?: "-"
+        val drop = s.dest?.drvDestDesc ?: "-"
+        txtDestination.text = getString(R.string.wo_route_format, pickup, drop)
+    }
+
+    // --------------- navigation ---------------
+
+    private fun openScan() {
+        startActivity(
+            Intent(this, ScanSpkActivity::class.java)
+                .putExtra(ScanSpkActivity.EXTRA_MODE, ScanSpkActivity.MODE_OPEN)
+        )
+    }
+
+    private fun openCheckin() {
+        startActivity(
+            Intent(this, ScanSpkActivity::class.java)
+                .putExtra(ScanSpkActivity.EXTRA_MODE, ScanSpkActivity.MODE_CHECKIN)
+        )
+    }
+
+    private fun openDetail(spkCode: String) {
+        startActivity(
+            Intent(this, DeliveryDetailActivity::class.java)
+                .putExtra(DeliveryDetailActivity.EXTRA_SPK_CODE, spkCode)
+        )
     }
 
     private fun confirmLogout() {
@@ -137,8 +291,11 @@ class MainActivity : AppCompatActivity() {
             .setMessage(R.string.main_logout_message)
             .setNegativeButton(R.string.action_cancel, null)
             .setPositiveButton(R.string.main_logout) { _, _ ->
-                session.clearSession()
-                goToLogin()
+                lifecycleScope.launch {
+                    auth.logout()
+                    session.clearSession()
+                    goToLogin()
+                }
             }
             .show()
     }
@@ -148,5 +305,22 @@ class MainActivity : AppCompatActivity() {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         })
         finish()
+    }
+
+    companion object {
+        // Alur status SPK (lihat docs/04-workflow.md & docs/API.md):
+        //   issued → accepted → in_progress → closed
+        //   (+ expired / cancelled terminal di luar happy path)
+        //
+        // SPK 'issued' = belum di-scan driver, sengaja disembunyikan dari
+        // dashboard active card. SPK 'accepted' = sudah scan_open (resmi
+        // milik driver), wajib tampil sebagai SPK Aktif.
+        private val ACTIVE_STATUSES = setOf(
+            "accepted", "in_progress"
+        )
+
+        private val DONE_STATUSES = setOf(
+            "closed", "expired", "cancelled"
+        )
     }
 }
