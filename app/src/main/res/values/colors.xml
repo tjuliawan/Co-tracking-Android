@@ -14,4 +14,19 @@
     <color name="login_hint">#94A3B8</color>
     <color name="login_field_stroke">#E2E8F0</color>
     <color name="login_field_fill">#F1F5F9</color>
+
+    <!-- Section accents (sinkron dengan dashboard web) -->
+    <color name="accent_emerald">#10B981</color>
+    <color name="accent_emerald_soft">#D1FAE5</color>
+    <color name="accent_emerald_dark">#047857</color>
+    <color name="accent_rose">#F43F5E</color>
+    <color name="accent_rose_soft">#FFE4E6</color>
+    <color name="accent_rose_dark">#BE123C</color>
+    <color name="accent_orange">#F97316</color>
+    <color name="accent_orange_soft">#FFEDD5</color>
+    <color name="accent_orange_dark">#C2410C</color>
+    <color name="accent_slate">#475569</color>
+    <color name="accent_slate_soft">#E2E8F0</color>
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_amber_soft">#FEF3C7</color>
 </resources>

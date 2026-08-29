@@ -103,6 +103,8 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:animateLayoutChanges="true"
+                android:layoutAnimation="@anim/layout_anim_slide_up"
                 android:orientation="vertical"
                 android:paddingHorizontal="20dp"
                 android:paddingTop="24dp"
@@ -124,52 +126,13 @@
                     android:textColor="@color/login_text_secondary"
                     android:textSize="13sp" />
 
-                <!-- COMPANY -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilCompany"
-                    style="@style/Widget.Coatracking.ExposedDropdownMenu"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:hint="@string/login_company"
-                    app:startIconDrawable="@drawable/ic_business"
-                    app:startIconTint="@color/login_primary">
-
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/edtCompany"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:textColor="@color/login_text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- BRANCH -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilBranch"
-                    style="@style/Widget.Coatracking.ExposedDropdownMenu"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:enabled="false"
-                    android:hint="@string/login_branch"
-                    app:startIconDrawable="@drawable/ic_branch"
-                    app:startIconTint="@color/login_primary">
-
-                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                        android:id="@+id/edtBranch"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="none"
-                        android:textColor="@color/login_text_primary" />
-                </com.google.android.material.textfield.TextInputLayout>
-
                 <!-- USERNAME -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/tilUsername"
                     style="@style/Widget.Coatracking.TextField"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="22dp"
                     android:hint="@string/login_username"
                     app:startIconDrawable="@drawable/ic_person"
                     app:startIconTint="@color/login_primary">

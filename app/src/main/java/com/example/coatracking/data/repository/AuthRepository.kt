@@ -21,12 +21,17 @@ class AuthRepository(private val session: SessionManager) {
     suspend fun companies(): Resource<List<CompanyDto>> =
         caller.safeCall { caller.api.companies() }
 
-    suspend fun branches(companyId: Long): Resource<List<BranchDto>> =
-        caller.safeCall { caller.api.branches(companyId) }
+    suspend fun branches(companyCode: String): Resource<List<BranchDto>> =
+        caller.safeCall { caller.api.branches(companyCode) }
 
-    suspend fun login(branchId: Long, username: String, password: String): Resource<LoginData> {
+    /**
+     * Login driver pakai `usr_loginname` + password saja.
+     * Area (rec_areacode/rec_comcode) di-resolve server dari kolom user
+     * dan dikembalikan via [LoginData.user] untuk disimpan ke session.
+     */
+    suspend fun login(loginname: String, password: String): Resource<LoginData> {
         val result = caller.safeCall {
-            caller.api.login(LoginRequest(branchId, username, password))
+            caller.api.login(LoginRequest(loginname, password))
         }
         if (result is Resource.Success) {
             persist(result.data)
@@ -40,6 +45,27 @@ class AuthRepository(private val session: SessionManager) {
     suspend fun me(): Resource<UserDto> =
         caller.safeCall { caller.api.me() }
 
+    suspend fun updatePassword(newPassword: String): Resource<Unit> {
+        val result = caller.safeCallVoid {
+            caller.api.updatePassword(
+                com.example.coatracking.data.remote.DriverHubApi.UpdatePasswordRequest(newPassword)
+            )
+        }
+        if (result is Resource.Success) {
+            val token = session.getToken() ?: return result
+            session.saveAuth(
+                token = token,
+                userId = session.getUserId(),
+                areaCode = session.getAreaCode(),
+                comCode = session.getComCode(),
+                companyCode = session.getCompanyCode(),
+                poolId = session.getPoolId(),
+                isPasswordExpired = false
+            )
+        }
+        return result
+    }
+
     suspend fun logout(): Resource<Unit> {
         val result = caller.safeCallVoid { caller.api.logout() }
         // Apapun hasilnya, hapus session lokal supaya user pasti keluar.
@@ -50,18 +76,21 @@ class AuthRepository(private val session: SessionManager) {
     private fun persist(data: LoginData) {
         val user = data.user
         val branch = user.branch
-        val company = branch?.company
+        val company = user.company
         session.saveSession(
-            company = company?.name.orEmpty(),
-            branch = branch?.name.orEmpty(),
-            username = user.username,
+            company = company?.companyDesc.orEmpty(),
+            branch = branch?.cabDesc.orEmpty(),
+            username = user.usrLoginname,
             rememberMe = true
         )
         session.saveAuth(
             token = data.token,
             userId = user.id,
-            branchId = branch?.id ?: 0L,
-            poolId = null
+            areaCode = user.recAreacode.orEmpty(),
+            comCode = user.recComcode.orEmpty(),
+            companyCode = company?.companyCode.orEmpty(),
+            poolId = null,
+            isPasswordExpired = user.isPasswordExpired
         )
     }
 }

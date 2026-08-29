@@ -6,75 +6,132 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/white"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="3dp"
+    app:rippleColor="@color/login_primary"
     app:strokeColor="@color/login_field_stroke"
     app:strokeWidth="1dp">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- TIDAK boleh clickable/focusable di sini — SpkAdapter/WorkOrderAdapter
+         memasang OnClickListener di MaterialCardView (id=cardWo, root),
+         bukan di LinearLayout ini. Kalau LinearLayout ini clickable, ia
+         "memakan" sentuhan lebih dulu (ripple tampil) dan klik baris tidak
+         pernah sampai ke adapter → daftar SPK terlihat tidak bisa dibuka. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp">
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/txtSpkNo"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:textColor="@color/login_text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@id/txtWoStatus"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="SPK-2026-0001" />
+        <!-- Top accent strip -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:background="@drawable/bg_action_gradient" />
 
-        <TextView
-            android:id="@+id/txtWoStatus"
-            android:layout_width="wrap_content"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_icon_chip"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:textColor="@color/login_primary"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            tools:text="ACCEPTED" />
+            android:padding="16dp">
 
-        <TextView
-            android:id="@+id/txtWoType"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textColor="@color/login_text_secondary"
-            android:textSize="12sp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtSpkNo"
-            tools:text="Single Drop" />
+            <FrameLayout
+                android:id="@+id/iconWo"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_circle_soft"
+                android:backgroundTint="#E0EAFF"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/txtWoRoute"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="@color/login_text_primary"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtWoType"
-            tools:text="Pool A → Pabrik Bekasi → Depo Cibitung" />
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_truck"
+                    app:tint="@color/login_primary" />
+            </FrameLayout>
 
-        <TextView
-            android:id="@+id/txtWoExpire"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/login_hint"
-            android:textSize="11sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtWoRoute"
-            tools:text="Berakhir: 2026-05-11 17:00" />
-    </androidx.constraintlayout.widget.ConstraintLayout>
+            <TextView
+                android:id="@+id/txtSpkNo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/login_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/txtWoStatus"
+                app:layout_constraintStart_toEndOf="@id/iconWo"
+                app:layout_constraintTop_toTopOf="@id/iconWo"
+                tools:text="SPK-2026-0001" />
+
+            <TextView
+                android:id="@+id/txtWoType"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="2dp"
+                android:textColor="@color/login_text_secondary"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toStartOf="@id/txtWoStatus"
+                app:layout_constraintStart_toEndOf="@id/iconWo"
+                app:layout_constraintTop_toBottomOf="@id/txtSpkNo"
+                tools:text="Single Drop" />
+
+            <TextView
+                android:id="@+id/txtWoStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_emerald"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:textColor="@color/accent_emerald_dark"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:text="ACCEPTED" />
+
+            <View
+                android:id="@+id/dividerWo"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:background="@color/login_field_stroke"
+                app:layout_constraintTop_toBottomOf="@id/iconWo" />
+
+            <TextView
+                android:id="@+id/txtWoRoute"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/login_text_primary"
+                android:textSize="13sp"
+                app:drawableStartCompat="@drawable/ic_location"
+                app:drawableTint="@color/login_primary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/dividerWo"
+                tools:text="Pool A → Pabrik Bekasi → Depo Cibitung" />
+
+            <TextView
+                android:id="@+id/txtWoExpire"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/login_hint"
+                android:textSize="11sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtWoRoute"
+                tools:text="⏱ Berakhir: 2026-05-11 17:00" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

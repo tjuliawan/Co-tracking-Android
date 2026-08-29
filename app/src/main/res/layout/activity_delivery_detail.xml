@@ -1,268 +1,526 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/detailRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/login_background"
-    android:fillViewport="true">
+    android:background="@color/login_background">
 
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/detailScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:paddingBottom="280dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:animateLayoutChanges="true"
+            android:layoutAnimation="@anim/layout_anim_slide_up"
+            android:orientation="vertical">
+
+            <!-- ============================================================== -->
+            <!-- HERO HEADER — gradient card dengan info SPK utama                -->
+            <!-- ============================================================== -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_padding"
+                android:layout_marginTop="@dimen/screen_padding_v"
+                android:background="@drawable/bg_hero_card"
+                android:elevation="6dp"
+                android:padding="20dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/btnBack"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_hero_chip"
+                        android:contentDescription="@string/action_back"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_arrow_back"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/txtHeroLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:alpha="0.85"
+                        android:letterSpacing="0.15"
+                        android:text="SURAT PERINTAH KERJA"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/btnBack"
+                        app:layout_constraintBottom_toBottomOf="@id/btnBack" />
+
+                    <TextView
+                        android:id="@+id/txtDetailSpk"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:textColor="@color/white"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/btnBack"
+                        tools:text="SPK-20260513-665D7F" />
+
+                    <TextView
+                        android:id="@+id/txtDetailStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_hero_chip"
+                        android:drawablePadding="6dp"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/txtDetailSpk"
+                        tools:text="● DALAM PERJALANAN" />
+
+                    <TextView
+                        android:id="@+id/txtDetailMeta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:alpha="0.92"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/txtDetailStatus"
+                        tools:text="DN: DN20260513001  ·  No Polisi: B 1234 ABC\n13 Mei 2026" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </FrameLayout>
+
+            <!-- ============================================================== -->
+            <!-- MAP CARD — peta osmdroid dibungkus card dengan elevation        -->
+            <!-- ============================================================== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardMap"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_padding"
+                android:layout_marginTop="16dp"
+                android:visibility="gone"
+                tools:visibility="visible"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/login_field_stroke"
+                app:strokeWidth="1dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <org.osmdroid.views.MapView
+                        android:id="@+id/mapDetail"
+                        android:layout_width="match_parent"
+                        android:layout_height="240dp" />
+
+                    <!-- Label overlay -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_margin="12dp"
+                        android:background="@drawable/bg_hero_chip"
+                        android:backgroundTint="#CC0F172A"
+                        android:drawablePadding="6dp"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="6dp"
+                        android:text="Peta Live"
+                        android:textColor="@color/white"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        app:drawableStartCompat="@drawable/ic_location"
+                        app:drawableTint="@color/white" />
+
+                    <!-- Atribusi wajib dari penyedia tile peta (CARTO/OSM) -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|end"
+                        android:layout_margin="4dp"
+                        android:background="#99FFFFFF"
+                        android:paddingHorizontal="4dp"
+                        android:text="© OpenStreetMap contributors © CARTO"
+                        android:textColor="#666666"
+                        android:textSize="8sp" />
+                </FrameLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ============================================================== -->
+            <!-- TITIK ASAL — card dengan accent stripe emerald                  -->
+            <!-- ============================================================== -->
+            <LinearLayout
+                android:id="@+id/containerOrigin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/screen_padding"
+                    android:layout_marginTop="20dp"
+                    android:drawablePadding="6dp"
+                    android:gravity="center_vertical"
+                    android:letterSpacing="0.1"
+                    android:text="TITIK ASAL"
+                    android:textAllCaps="true"
+                    android:textColor="@color/accent_emerald_dark"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/dot_emerald" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/screen_padding"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_accent_emerald"
+                    android:elevation="1dp"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/txtFromTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/login_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        tools:text="DEST002 — PABRIK AIR BEKASI [PABRIK]" />
+
+                    <TextView
+                        android:id="@+id/txtFromAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:textColor="@color/login_text_secondary"
+                        android:textSize="12sp"
+                        tools:text="Jl. Industri Raya 12 — koordinat: -6.232, 107.012" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNavOrigin"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Navigasi ke Titik Asal"
+                        android:textSize="12sp"
+                        android:textColor="@color/login_primary"
+                        app:cornerRadius="8dp"
+                        app:icon="@drawable/ic_location"
+                        app:iconTint="@color/login_primary"
+                        app:strokeColor="@color/login_primary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============================================================== -->
+            <!-- TITIK TUJUAN — card dengan accent stripe rose                   -->
+            <!-- ============================================================== -->
+            <LinearLayout
+                android:id="@+id/containerDest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/screen_padding"
+                    android:layout_marginTop="16dp"
+                    android:drawablePadding="6dp"
+                    android:gravity="center_vertical"
+                    android:letterSpacing="0.1"
+                    android:text="TITIK TUJUAN"
+                    android:textAllCaps="true"
+                    android:textColor="@color/accent_rose_dark"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/dot_rose" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/screen_padding"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_accent_rose"
+                    android:elevation="1dp"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/txtDestTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/login_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        tools:text="DEST003 — DEPO CIBITUNG [DEPO]" />
+
+                    <TextView
+                        android:id="@+id/txtDestAddress"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:lineSpacingExtra="2dp"
+                        android:textColor="@color/login_text_secondary"
+                        android:textSize="12sp"
+                        tools:text="Jl. Cibitung Raya 5 — koordinat: -6.275, 107.090" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNavDest"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Navigasi ke Tujuan"
+                        android:textSize="12sp"
+                        android:textColor="@color/login_primary"
+                        app:cornerRadius="8dp"
+                        app:icon="@drawable/ic_location"
+                        app:iconTint="@color/login_primary"
+                        app:strokeColor="@color/login_primary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ============================================================== -->
+            <!-- ITEMS — daftar muatan                                            -->
+            <!-- ============================================================== -->
+            <LinearLayout
+                android:id="@+id/containerItems"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/screen_padding"
+                    android:layout_marginTop="16dp"
+                    android:letterSpacing="0.1"
+                    android:text="@string/detail_items"
+                    android:textAllCaps="true"
+                    android:textColor="@color/login_text_secondary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtDetailItems"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/screen_padding"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_section_card"
+                    android:elevation="1dp"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="16dp"
+                    android:textColor="@color/login_text_primary"
+                    android:textSize="13sp"
+                    tools:text="• Galon 19L × 30\n• Galon 5L × 12" />
+            </LinearLayout>
+
+            <!-- ============================================================== -->
+            <!-- CATATAN                                                          -->
+            <!-- ============================================================== -->
+            <TextView
+                android:id="@+id/txtDetailNote"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/screen_padding"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
+                android:textColor="@color/login_text_secondary"
+                android:textSize="12sp"
+                tools:text="Catatan: hati-hati pecah." />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ============================================================== -->
+    <!-- BOTTOM ACTION SHEET                                              -->
+    <!-- ============================================================== -->
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/confirmCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="@dimen/screen_padding"
-        android:paddingVertical="@dimen/screen_padding_v">
+        android:layout_gravity="bottom"
+        android:animateLayoutChanges="true"
+        android:background="@drawable/bg_bottom_sheet_card"
+        android:elevation="12dp"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="18dp">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/contentWrapper"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            app:layout_constraintWidth_max="@dimen/content_max_width"
+        <!-- Drag handle -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:background="@color/login_field_stroke"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+            app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
-                android:id="@+id/btnBack"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:contentDescription="@string/action_back"
-                android:src="@drawable/ic_arrow_back"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/txtDetailSpk"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:textColor="@color/login_text_primary"
-                android:textSize="@dimen/title_text_size"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnBack"
-                tools:text="SPK-2026-0001" />
-
-            <TextView
-                android:id="@+id/txtDetailStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_icon_chip"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:textColor="@color/login_primary"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDetailSpk"
-                tools:text="ACCEPTED" />
-
-            <TextView
-                android:id="@+id/txtDetailRoute"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="@color/login_text_primary"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDetailStatus"
-                tools:text="Pabrik Bekasi → Depo Cibitung" />
-
-            <TextView
-                android:id="@+id/lblPickup"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/detail_pickup"
-                android:textColor="@color/login_text_secondary"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDetailRoute" />
-
-            <TextView
-                android:id="@+id/txtDetailPickup"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_card_rounded"
-                android:padding="12dp"
-                android:textColor="@color/login_text_primary"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblPickup"
-                tools:text="Pabrik Bekasi\nJl. Industri 1" />
-
-            <TextView
-                android:id="@+id/lblDrop"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/detail_drop"
-                android:textColor="@color/login_text_secondary"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDetailPickup" />
-
-            <TextView
-                android:id="@+id/txtDetailDrop"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_card_rounded"
-                android:padding="12dp"
-                android:textColor="@color/login_text_primary"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblDrop"
-                tools:text="Depo Cibitung\nJl. Raya Cibitung 12" />
-
-            <TextView
-                android:id="@+id/lblItems"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/detail_items"
-                android:textColor="@color/login_text_secondary"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDetailDrop" />
-
-            <TextView
-                android:id="@+id/txtDetailItems"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_card_rounded"
-                android:padding="12dp"
-                android:textColor="@color/login_text_primary"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblItems"
-                tools:text="• Pasir × 5 (1000 kg)" />
-
-            <TextView
-                android:id="@+id/lblTruck"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/detail_truck"
-                android:textColor="@color/login_text_secondary"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDetailItems" />
-
-            <TextView
-                android:id="@+id/txtDetailTruck"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:background="@drawable/bg_card_rounded"
-                android:padding="12dp"
-                android:textColor="@color/login_text_primary"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblTruck"
-                tools:text="B 1234 ABC · CDD" />
-
-            <TextView
-                android:id="@+id/lblCheckpoints"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/detail_checkpoints"
-                android:textColor="@color/login_text_secondary"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/txtDetailTruck" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnArrivedPickup"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/login_primary"
-                android:text="@string/checkpoint_arrived_pickup"
-                android:textColor="@color/white"
-                app:cornerRadius="14dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/lblCheckpoints" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnLoaded"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/login_primary"
-                android:text="@string/checkpoint_loaded"
-                android:textColor="@color/white"
-                app:cornerRadius="14dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnArrivedPickup" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnArrivedDrop"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/login_primary"
-                android:text="@string/checkpoint_arrived_drop"
-                android:textColor="@color/white"
-                app:cornerRadius="14dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnLoaded" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnUnloaded"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="@color/login_primary"
-                android:text="@string/checkpoint_unloaded"
-                android:textColor="@color/white"
-                app:cornerRadius="14dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnArrivedDrop" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnScanCloseDetail"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/btn_height_lg"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="24dp"
-                android:backgroundTint="@color/login_primary_dark"
-                android:text="@string/checkpoint_scan_close"
-                android:textColor="@color/white"
-                app:cornerRadius="16dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btnUnloaded" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-        <ProgressBar
-            android:id="@+id/detailProgress"
-            android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/txtNextStep"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:visibility="gone"
+            android:layout_marginTop="14dp"
+            android:textColor="@color/login_text_primary"
+            android:textSize="15sp"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            tools:text="Langkah berikutnya: Sampai Asal" />
+
+        <TextView
+            android:id="@+id/txtRadiusHint"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/login_text_secondary"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtNextStep"
+            tools:text="Pastikan berada dalam radius 30 m dari titik asal." />
+
+        <!-- Banner geofence (in-radius) -->
+        <TextView
+            android:id="@+id/txtGeofenceBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_geofence_banner"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="12dp"
+            android:textColor="@color/accent_emerald_dark"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/ic_shield_check"
+            app:drawableTint="@color/accent_emerald_dark"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtRadiusHint"
+            tools:text="Anda di lokasi target. Geser untuk konfirmasi."
             tools:visibility="visible" />
+
+        <com.example.coatracking.ui.widget.SwipeConfirmButton
+            android:id="@+id/swipeConfirm"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="12dp"
+            android:padding="4dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtGeofenceBanner"
+            app:scbText="Geser untuk konfirmasi" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnScanEvent"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/login_primary"
+            android:text="Scan QR SPK"
+            android:textColor="@color/white"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_location"
+            app:iconTint="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtRadiusHint"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/txtDistance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textColor="@color/login_text_secondary"
+            android:textSize="12sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/swipeConfirm"
+            tools:text="Posisi Anda 12.4 m dari titik tujuan ✓"
+            tools:visibility="visible" />
+
+        <!-- Fallback: driver sudah kembali ke pool tapi tidak bisa konfirmasi
+             checkpoint saat ini (mis. lupa konfirmasi, geofence/GPS bermasalah).
+             Hanya tampil untuk langkah geser (SLIDE_*) — memicu percobaan
+             scan-close, yang kalau gagal karena CO tracking belum lengkap akan
+             menampilkan dialog "Ajukan ke Dispatcher" secara otomatis. -->
+        <TextView
+            android:id="@+id/btnRequestCloseFallback"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="Sudah kembali ke pool? Ajukan tutup SPK ke dispatcher"
+            android:textColor="@color/login_primary"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtDistance"
+            tools:visibility="visible" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+
+    <ProgressBar
+        android:id="@+id/detailProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

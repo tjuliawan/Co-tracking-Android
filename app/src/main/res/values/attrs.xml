@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SwipeConfirmButton">
+        <attr name="scbTrackColor" format="color" />
+        <attr name="scbThumbColor" format="color" />
+        <attr name="scbTextColor"  format="color" />
+        <attr name="scbText"       format="string" />
+    </declare-styleable>
+</resources>

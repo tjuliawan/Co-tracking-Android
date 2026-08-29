@@ -2,4 +2,6 @@
 <paths>
     <cache-path name="proof_cache" path="." />
     <files-path name="proof_files" path="." />
+    <!-- In-app update: lokasi APK hasil download (getExternalFilesDir(DIRECTORY_DOWNLOADS)). -->
+    <external-files-path name="update_apk" path="Download/" />
 </paths>
